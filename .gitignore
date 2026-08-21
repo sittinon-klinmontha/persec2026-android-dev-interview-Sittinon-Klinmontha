@@ -1,0 +1,8 @@
+.gradle/
+.kotlin/
+.idea/
+build/
+out/
+local.properties
+*.iml
+Pre-Interview Question Android Developer.pdf*
