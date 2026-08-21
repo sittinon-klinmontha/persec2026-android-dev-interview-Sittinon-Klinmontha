@@ -4,9 +4,7 @@ fun naturalSort(items: List<String>): List<String> {
         { item -> getNumber(item) },
     )
 
-    val sortedItems = items.sortedWith(sortingRule)
-
-    return sortedItems
+    return items.sortedWith(sortingRule)
 }
 
 private fun getLetters(item: String): String {
@@ -21,19 +19,17 @@ private fun getLetters(item: String): String {
 }
 
 private fun getNumber(item: String): Int {
-    var numberText = ""
-    var foundNumber = false
+    var number = ""
 
     for (character in item) {
         if (character.isDigit()) {
-            numberText += character
-            foundNumber = true
-        } else if (foundNumber) {
+            number += character
+        } else if (number != "") {
             break
         }
     }
 
-    if (numberText == "") return 0
+    if (number == "") return 0
 
-    return numberText.toInt()
+    return number.toInt()
 }

@@ -4,7 +4,7 @@ fun sortDigitsDescending(number: Int): Int {
     val numberText = number.toString()
     val digits = numberText.toList()
     val sortedDigits = digits.sortedDescending()
-    val resultText = sortedDigits.joinToString("")
+    val result = sortedDigits.joinToString("")
 
-    return resultText.toInt()
+    return result.toInt()
 }

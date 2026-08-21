@@ -1,19 +1,27 @@
-fun autocomplete(search: String, items: List<String>, maxResult: Int): List<String> {
+fun autocomplete(
+    search: String,
+    items: List<String>,
+    maxResult: Int,
+): List<String> {
     if (maxResult <= 0) return emptyList()
 
-    val startMatches = mutableListOf<String>()
-    val middleMatches = mutableListOf<String>()
-    val endMatches = mutableListOf<String>()
+    val startsWithSearch = mutableListOf<String>()
+    val containsSearch = mutableListOf<String>()
+    val endsWithSearch = mutableListOf<String>()
 
+    // แยกผลลัพธ์ออกเป็น 3 กลุ่ม
     for (item in items) {
-        when {
-            item.startsWith(search, ignoreCase = true) -> startMatches.add(item)
-            item.endsWith(search, ignoreCase = true) -> endMatches.add(item)
-            item.contains(search, ignoreCase = true) -> middleMatches.add(item)
+        if (item.startsWith(search, ignoreCase = true)) {
+            startsWithSearch.add(item)
+        } else if (item.endsWith(search, ignoreCase = true)) {
+            endsWithSearch.add(item)
+        } else if (item.contains(search, ignoreCase = true)) {
+            containsSearch.add(item)
         }
     }
 
-    val allMatches = startMatches + middleMatches + endMatches
+    // เรียงกลุ่มตามเงื่อนไขของโจทย์
+    val allMatches = startsWithSearch + containsSearch + endsWithSearch
 
     return allMatches.take(maxResult)
 }
